@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Computer Science Club by Ahilan</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #f4fbff;
+      background: linear-gradient(135deg, #071018, #0b1824, #08131d);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(7, 16, 24, 0.92);
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(14px);
+    }
+    nav {
+      max-width: 1150px;
+      margin: auto;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .brand span {
+      display: block;
+      color: #b8c9d5;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tabs button {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #b8c9d5;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    .tabs button.active, .tabs button:hover {
+      color: white;
+      border-color: rgba(0,212,255,0.45);
+      background: rgba(0,212,255,0.12);
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      align-items: end;
+      background:
+        linear-gradient(180deg, rgba(7,16,24,0.08), rgba(7,16,24,0.95)),
+        linear-gradient(90deg, rgba(7,16,24,0.92), rgba(7,16,24,0.12)),
+        url("https://southpoint.ac.in/wp-content/uploads/2024/07/southpointschool.jpg") center/cover;
+    }
+    .wrap {
+      max-width: 1150px;
+      margin: auto;
+      padding: 50px 18px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: end;
+    }
+    .tag {
+      display: inline-block;
+      color: #42f5b0;
+      border: 1px solid rgba(66,245,176,0.45);
+      background: rgba(66,245,176,0.08);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(42px, 8vw, 96px);
+      line-height: 0.92;
+      margin: 0;
+      text-transform: uppercase;
+    }
+    h2 {
+      font-size: clamp(28px, 5vw, 50px);
+      margin: 0 0 18px;
+      text-transform: uppercase;
+    }
+    p {
+      color: #b8c9d5;
+      line-height: 1.6;
+      font-size: 17px;
+    }
+    .card {
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(13,25,36,0.88);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.35);
+    }
+    .facts {
+      display: grid;
+      gap: 12px;
+    }
+    .fact small {
+      display: block;
+      color: #b8c9d5;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .fact strong { font-size: 16px; }
+    .club {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 20px;
+    }
+    .logo-box {
+      display: grid;
+      place-items: center;
+      min-height: 300px;
+    }
+    .logo {
+      width: 210px;
+      height: 210px;
+      display: grid;
+      place-items: center;
+      border: 2px solid #00d4ff;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(0,212,255,0.18), rgba(255,75,110,0.14));
+      font-size: 64px;
+      font-weight: 950;
+      box-shadow: 0 0 40px rgba(0,212,255,0.28);
+    }
+    .leader {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      color: #ffdfe6;
+      border: 1px solid rgba(255,75,110,0.45);
+      background: rgba(255,75,110,0.1);
+      font-weight: 950;
+      text-transform: uppercase;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .pills span {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.06);
+      font-weight: 800;
+    }
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .grid4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .news-item, .app {
+      display: block;
+      text-decoration: none;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05);
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .news-item span {
+      display: block;
+      color: #b8c9d5;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+    .weather-temp {
+      color: #42f5b0;
+      font-size: 42px;
+      font-weight: 950;
+      margin-top: 10px;
+    }
+    .app {
+      min-height: 175px;
+      transition: 0.2s;
+    }
+    .app:hover {
+      transform: translateY(-6px);
+      border-color: #00d4ff;
+    }
+    .app-icon {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      font-weight: 950;
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+    .join {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(255,75,110,0.1));
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 24px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #00d4ff, #42f5b0);
+      color: #041018;
+      font-weight: 950;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    @media (max-width: 850px) {
+      .hero-grid, .club, .grid3, .grid4, .join {
+        grid-template-columns: 1fr;
+      }
+      nav { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="brand">
+        Computer Science Club
+        <span>By Ahilan Pal</span>
+      </div>
+      <div class="tabs">
+        <button class="active" onclick="openTab('home', this)">Home</button>
+        <button onclick="openTab('news', this)">Live News</button>
+        <button onclick="openTab('apps', this)">App Launcher</button>
+        <button onclick="openTab('join', this)">Get Into The Club</button>
+        <button onclick="openTab('privacy policy', this)">Privacy Policy</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <div class="tag">South Point High School</div>
+            <h1>Computer Science Club by Ahilan</h1>
+            <p>
+              Welcome to THE ELITE CODERS OF SOUTH POINT HIGH SCHOOL, a student-led club for coding,
+              robotics, web design, building arduino and creative digital projects.
+            </p>
+          </div>
+          <div class="facts">
+            <div class="card fact">
+              <small>School Address</small>
+              <strong>South Point High School, 82/7A Ballygunge Place, Kolkata - 700019, West Bengal, India.</strong>
+            </div>
+            <div class="card fact">
+              <small>Club Name</small>
+              <strong>THE ELITE CODERS OF SOUTH POINT HIGH SCHOOL</strong>
+            </div>
+            <div class="card fact">
+              <small>President</small>
+              <strong>AHILAN PAL</strong>
+            </div>
+            <div class="card fact">
+              <small>Founder</small>
+              <strong>AHILAN PAL</strong>
+            </div>
+            <div class="facts">
+              <a href="https://ahilanpal64-cloud.github.io/ahilan-newsletter/" target="_blank" onclick="alert('Click on OK to go to Ahilan Pal\'s newsletter!')">
+                <button class="btn" style="cursor: pointer;">
+                  Click to check out my newsletter!
+                </button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="club">
+          <div class="card logo-box">
+            <div class="logo">EC</div>
+          </div>
+          <div class="card">
+            <h2>The Elite Coders</h2>
+            <p>
+              We are a computer science club for students who want to learn programming,
+              build websites, explore AI, solve problems, and create real technology projects.
+            </p>
+            <div class="leader">AHILAN PAL - PRESIDENT & FOUNDER</div>
+            <div class="pills">
+              <span>Web Development</span>
+              <span>Coding</span>
+              <span>AI</span>
+              <span>Robotics</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="news" class="page">
+      <div class="wrap">
+        <div class="tag">Auto Updating</div>
+        <h2>Live News Desk</h2>
+        <p>Student-friendly updates for education, sports, and Kolkata weather.</p>
+
+        <div class="grid3">
+          <div class="card">
+            <h3>Students & Education</h3>
+            <div id="studentNews"></div>
+          </div>
+
+          <div class="card">
+            <h3>Sports Report</h3>
+            <div id="sportsNews"></div>
+          </div>
+
+          <div class="card">
+            <h3>Weather Report</h3>
+            <div id="weatherBox">
+              <div class="weather-temp">Loading</div>
+              <p>Please wait for Kolkata weather.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="apps" class="page">
+      <div class="wrap">
+        <div class="tag">Quick Access</div>
+        <h2>App Launcher</h2>
+        <p>Click any app to open it.</p>
+
+        <div class="grid4">
+          <a class="app" href="https://www.youtube.com/" target="_blank">
+            <div class="app-icon" style="color:#ff4b6e;">YT</div>
+            <h3>YouTube</h3>
+            <p>Videos, tutorials, and learning channels.</p>
+          </a>
+
+          <a class="app" href="https://open.spotify.com/" target="_blank">
+            <div class="app-icon" style="color:#42f5b0;">SP</div>
+            <h3>Spotify</h3>
+            <p>Music and focus playlists.</p>
+          </a>
+
+          <a class="app" href="https://chatgpt.com/" target="_blank">
+            <div class="app-icon" style="color:#00d4ff;">AI</div>
+            <h3>ChatGPT</h3>
+            <p>Ask questions and explore ideas.</p>
+          </a>
+
+          <a class="app" href="https://gaana.com/" target="_blank">
+            <div class="app-icon" style="color:#8f7cff;">G</div>
+            <h3>Gaana</h3>
+            <p>Music, radio, and playlists.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="join" class="page">
+      <div class="wrap">
+        <div class="card join">
+          <div>
+            <div class="tag">Admissions Open</div>
+            <h2>Get Into The Club</h2>
+            <p>
+              Join THE ELITE CODERS OF SOUTH POINT HIGH SCHOOL and become part of a team
+              that builds, learns, competes, and creates technology together.
+            </p>
+          </div>
+          <a class="btn" href="https://forms.gle/5cqh8BGpGGyM7jwv9" target="_blank">
+            Open Google Form
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy policy" class="page">
+      <div class="wrap">
+        <div class="card">
+          <h2>Privacy Policy</h2>
+          <p>
+             We value your privacy. We do not share any personal data from visitors to third party services. The app launcher 
+             links to external websites, and we are not responsible for their content or privacy practices. Your Personal 
+              information is only used to manage club activities and will not be shared with third parties. When you fill up the 
+              google form, you are responsible for the information you provide and we will not be responsible for any misuse of
+               your personal information. When you use this website, you agree to the terms and conditions outlined herein. For 
+               any questions or concerns, please contact the club  president, Ahilan Pal, via whatsapp at +91 9007568652 or email
+                at ahilanpal64@gmail.com. 
+
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+
+  </main>
+
+  <script>
+    function openTab(id, button) {
+      document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+      document.querySelectorAll(".tabs button").forEach(btn => btn.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      button.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    const backupNews = {
+      studentNews: [
+        ["Latest student and education news in India", "https://news.google.com/search?q=students%20education%20India"],
+        ["CBSE and school learning updates", "https://news.google.com/search?q=CBSE%20students%20India"]
+      ],
+      sportsNews: [
+        ["Latest student sports news in India", "https://news.google.com/search?q=school%20sports%20India"],
+        ["Cricket, football, athletics, and tournaments", "https://news.google.com/search?q=India%20sports%20students"]
+      ]
+    };
+
+    function renderNews(targetId, items) {
+      const box = document.getElementById(targetId);
+      box.innerHTML = "";
+      items.forEach(item => {
+        const link = document.createElement("a");
+        link.className = "news-item";
+        link.href = item[1];
+        link.target = "_blank";
+        link.innerHTML = `<strong>${item[0]}</strong><span>Open latest report</span>`;
+        box.appendChild(link);
+      });
+    }
+
+    async function loadNews(targetId, query) {
+      renderNews(targetId, backupNews[targetId]);
+      try {
+        const feed = `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=en-IN&gl=IN&ceid=IN:en`;
+        const api = `https://api.allorigins.win/raw?url=${encodeURIComponent(feed)}`;
+        const res = await fetch(api);
+        const text = await res.text();
+        const xml = new DOMParser().parseFromString(text, "text/xml");
+        const items = [...xml.querySelectorAll("item")].slice(0, 3).map(item => [
+          item.querySelector("title").textContent,
+          item.querySelector("link").textContent
+        ]);
+        if (items.length) renderNews(targetId, items);
+      } catch (e) {}
+    }
+
+    async function loadWeather() {
+      const box = document.getElementById("weatherBox");
+      try {
+        const res = await fetch("https://wttr.in/Kolkata?format=j1");
+        const data = await res.json();
+        const now = data.current_condition[0];
+        box.innerHTML = `
+          <div class="weather-temp">${now.temp_C}&deg;C</div>
+          <p><strong>${now.weatherDesc[0].value}</strong></p>
+          <p>Humidity: ${now.humidity}% - Wind: ${now.windspeedKmph} km/h - Kolkata</p>
+        `;
+      } catch (e) {
+        box.innerHTML = `
+          <div class="weather-temp">Kolkata</div>
+          <p>Live weather could not load. Visit https://wttr.in/Kolkata for the latest forecast.</p>
+        `;
+      }
+    }
+
+    loadNews("studentNews", "students education India");
+    loadNews("sportsNews", "school sports India");
+    loadWeather();
+  </script>
+</body>
+</html>
